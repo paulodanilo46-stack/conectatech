@@ -35,6 +35,7 @@ function Admin({
     const [avaliacao, setAvaliacao] = useState("0");
     const [estoque, setEstoque] = useState("");
     const [imagem, setImagem] = useState(null);
+    const [arrastandoImagem, setArrastandoImagem] = useState(false);
 
     const [salvandoProduto, setSalvandoProduto] = useState(false);
     const [mensagemFormulario, setMensagemFormulario] = useState("");
@@ -162,6 +163,62 @@ function Admin({
         setProdutoEditando(null);
         setMensagemFormulario("");
     }
+
+    function selecionarImagem(arquivo) {
+        if (!arquivo) return;
+
+        const tiposPermitidos = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        if (!tiposPermitidos.includes(arquivo.type)) {
+            setMensagemFormulario(
+                "Selecione uma imagem JPG, PNG ou WEBP."
+            );
+            return;
+        }
+
+        setImagem(arquivo);
+        setMensagemFormulario("");
+    }
+
+    function arrastarImagem(e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        setArrastandoImagem(true);
+    }
+
+    function soltarImagem(e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        setArrastandoImagem(false);
+
+        const arquivo = e.dataTransfer.files[0];
+
+        selecionarImagem(arquivo);
+    }
+
+    function colarImagem(e) {
+        const itens = e.clipboardData?.items;
+
+        if (!itens) return;
+
+        for (const item of itens) {
+            if (item.type.startsWith("image/")) {
+                e.preventDefault();
+
+                const arquivo = item.getAsFile();
+
+                selecionarImagem(arquivo);
+                return;
+            }
+        }
+    }
+
     async function editarProduto(id) {
         try {
             setMensagemFormulario("");
@@ -1256,18 +1313,42 @@ function Admin({
                                     required
                                 />
 
-                                <label>Imagem do produto</label>
-                                <input
-                                    type="file"
-                                    accept="image/jpeg,image/png,image/webp"
-                                    onChange={(e) => {
-                                        setImagem(e.target.files[0] || null);
-                                    }}
-                                />
 
-                                {imagem && (
-                                    <p>Nova imagem selecionada: {imagem.name}</p>
-                                )}
+                                <label>Imagem do produto</label>
+
+                                <div
+                                    className={`admin-upload-imagem ${arrastandoImagem ? "arrastando" : ""}`}
+                                    onDragOver={arrastarImagem}
+                                    onDragLeave={(e) => {
+                                        e.preventDefault();
+                                        setArrastandoImagem(false);
+                                    }}
+                                    onDrop={soltarImagem}
+                                    onPaste={colarImagem}
+                                    tabIndex={0}
+                                >
+                                    <p>Arraste uma imagem para cá</p>
+
+                                    <p>ou copie e cole uma imagem nesta área</p>
+
+                                    <span>Também pode selecionar pelo botão abaixo.</span>
+
+                                    <input
+                                        type="file"
+                                        accept="image/jpeg,image/png,image/webp"
+                                        onChange={(e) => {
+                                            selecionarImagem(e.target.files[0] || null);
+                                            e.target.value = "";
+                                        }}
+                                    />
+
+                                    {imagem && (
+                                        <p className="admin-imagem-selecionada">
+                                            Imagem selecionada: {imagem.name}
+                                        </p>
+                                    )}
+                                </div>
+
 
                                 <button
                                     type="submit"

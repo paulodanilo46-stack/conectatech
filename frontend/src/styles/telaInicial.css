@@ -611,3 +611,45 @@
         line-height: 22px;
     }
 }
+
+/* CORREÇÃO DEFINITIVA DO BANNER MOBILE */
+
+@media screen and (max-width: 600px) {
+    main.hero {
+        height: 420px !important;
+        min-height: 420px !important;
+        max-height: 420px !important;
+        background-size: cover;
+        background-position: center center;
+    }
+
+    main.hero .overlay {
+        height: 100%;
+        min-height: 0;
+        align-items: center;
+    }
+
+    main.hero .hero-content {
+        width: auto;
+        max-width: 100%;
+        margin: 0 22px;
+    }
+
+    main.hero .hero-content h1 {
+        font-size: 30px;
+        line-height: 1.15;
+        margin-bottom: 16px;
+    }
+
+    main.hero .hero-content p {
+        font-size: 14px;
+        line-height: 22px;
+        margin-bottom: 22px;
+    }
+
+    main.hero .hero-content button {
+        width: 180px;
+        height: 48px;
+        font-size: 15px;
+    }
+}

@@ -136,6 +136,17 @@ function Produtos({
     const [mensagemCarrinho, setMensagemCarrinho] = useState("");
     const [erroCarrinho, setErroCarrinho] = useState(false);
 
+    // Fecha o popup automaticamente após 3 segundos.
+    useEffect(() => {
+        if (!mensagemCarrinho) return;
+
+        const temporizador = setTimeout(() => {
+            setMensagemCarrinho("");
+        }, 3000);
+
+        return () => clearTimeout(temporizador);
+    }, [mensagemCarrinho]);
+
     // Busca os produtos e as categorias no backend.
     useEffect(() => {
         async function carregarDados() {
@@ -299,14 +310,16 @@ function Produtos({
             setMensagemCarrinho("");
             setErroCarrinho(false);
 
+
             const resposta = await apiRequest("/carrinho/itens", {
                 method: "POST",
                 token,
-                body: JSON.stringify({
+                body: {
                     produto_id: produtoId,
                     quantidade: 1,
-                }),
+                },
             });
+
 
             setMensagemCarrinho(
                 resposta.mensagem || "Produto adicionado ao carrinho!"
@@ -478,11 +491,37 @@ function Produtos({
                         </div>
                         {mensagemCarrinho && (
                             <div
-                                className={`mensagem - carrinho ${erroCarrinho ? "mensagem-carrinho-erro" : ""
-                                    } `}
-                                role="status"
+                                className="popup-carrinho-overlay"
+                                onClick={() => setMensagemCarrinho("")}
                             >
-                                {mensagemCarrinho}
+                                <div
+                                    className={`popup-carrinho ${erroCarrinho ? "popup-carrinho-erro" : ""
+                                        }`}
+                                    onClick={(evento) => evento.stopPropagation()}
+                                    role="status"
+                                    aria-live="polite"
+                                >
+                                    <button
+                                        type="button"
+                                        className="popup-carrinho-fechar"
+                                        onClick={() => setMensagemCarrinho("")}
+                                        aria-label="Fechar mensagem"
+                                    >
+                                        ×
+                                    </button>
+
+                                    <div className="popup-carrinho-icone">
+                                        {erroCarrinho ? "!" : "✓"}
+                                    </div>
+
+                                    <h2>
+                                        {erroCarrinho
+                                            ? "Atenção!"
+                                            : "Produto adicionado!"}
+                                    </h2>
+
+                                    <p>{mensagemCarrinho}</p>
+                                </div>
                             </div>
                         )}
 

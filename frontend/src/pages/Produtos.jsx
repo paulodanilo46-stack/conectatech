@@ -446,7 +446,7 @@ function Produtos({
                     <section className="produtos-area">
                         <div className="barra-produtos">
                             <p>
-                                Mostrando
+                                Mostrando {""}
                                 <strong>
                                     {produtosFiltrados.length}
                                 </strong>

@@ -449,7 +449,7 @@ function Produtos({
                                 Mostrando{" "}
                                 <strong>
                                     {produtosFiltrados.length}
-                                </strong>{" "}
+                                </strong>
                                 produtos
                             </p>
 

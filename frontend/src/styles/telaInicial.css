@@ -552,3 +552,62 @@
         font-size: 11px;
     }
 }
+
+/* AJUSTE FINAL DO BANNER NO CELULAR */
+
+@media (max-width: 600px) {
+
+    .hero {
+        height: clamp(420px, 58svh, 520px);
+        min-height: 0;
+        background-position: center center;
+    }
+
+    .overlay {
+        align-items: center;
+        padding: 25px 0;
+    }
+
+    .hero-content {
+        width: auto;
+        max-width: 100%;
+        margin: 0 22px;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+        line-height: 1.15;
+        margin-bottom: 18px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+        line-height: 23px;
+        margin-bottom: 24px;
+    }
+
+    .hero-content button {
+        width: 180px;
+        height: 48px;
+        font-size: 15px;
+    }
+}
+
+/* CELULARES MENORES */
+
+@media (max-width: 400px) {
+
+    .hero-content {
+        margin: 0 18px;
+    }
+
+    .hero-content h1 {
+        font-size: 29px;
+        line-height: 1.15;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+        line-height: 22px;
+    }
+}

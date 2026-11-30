@@ -565,3 +565,10 @@
     }
 
 }
+@media screen and (max-width: 600px) {
+    .hero {
+        height: 250px !important;
+        min-height: 250px !important;
+        max-height: 250px !important;
+    }
+}

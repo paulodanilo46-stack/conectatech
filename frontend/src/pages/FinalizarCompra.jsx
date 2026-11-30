@@ -171,7 +171,7 @@ function FinalizarCompra({
       const resposta = await apiRequest("/enderecos", {
         method: "POST",
         token,
-        body: JSON.stringify(dadosEndereco)
+        body: dadosEndereco
       });
 
       const novoEndereco = resposta.endereco;
@@ -237,11 +237,11 @@ function FinalizarCompra({
       await apiRequest("/pedidos", {
         method: "POST",
         token,
-        body: JSON.stringify({
+        body: {
           endereco_id: Number(enderecoSelecionado),
           forma_pagamento: formaPagamento,
           itens: itensIds
-        })
+        }
       });
 
       // Limpar a seleção após a compra concluída

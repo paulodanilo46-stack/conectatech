@@ -84,19 +84,19 @@ function Cadastro({ onLogin }) {
     try {
       const dados = await apiRequest("/auth/cadastro", {
         method: "POST",
-        body: JSON.stringify({
+        body: {
           nome: nome.trim(),
           email: email.trim(),
           telefone: telefone.replace(/\D/g, ""),
           cpf: cpf.replace(/\D/g, ""),
           senha,
-        }),
+        },
       });
 
       setSucesso(
         dados.mensagem || "Cadastro realizado com sucesso!"
       );
-      
+
       setTimeout(() => {
         onLogin();
       }, 2500);

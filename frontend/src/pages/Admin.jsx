@@ -2,7 +2,7 @@ import AdminHeader from "../components/AdminHeader";
 import Footer from "../components/Footer";
 import "../styles/admin.css";
 import { useEffect, useState } from "react";
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil, Trash2, Eye } from "lucide-react";
 import { apiRequest } from "../services/api.js";
 
 function Admin({
@@ -851,13 +851,16 @@ function Admin({
                                                         </td>
 
                                                         <td>
-                                                            <button
-                                                                type="button"
-                                                                className="admin-acao-editar"
-                                                                onClick={() => visualizarPedido(pedido.id)}
-                                                            >
-                                                                Visualizar
-                                                            </button>
+                                                            <div className="admin-acoes-produto">
+                                                                <button
+                                                                    type="button"
+                                                                    className="admin-acao-editar"
+                                                                    title="Visualizar pedido"
+                                                                    onClick={() => visualizarPedido(pedido.id)}
+                                                                >
+                                                                    <Eye size={18} />
+                                                                </button>
+                                                            </div>
                                                         </td>
                                                     </tr>
                                                 ))}
